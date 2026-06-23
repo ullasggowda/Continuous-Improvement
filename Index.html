@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Continuous Improvement Portal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;600;700;900&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --navy:        #2A3987;
+    --navy-dark:  #1e2a66;
+    --navy-light: #3a4fa0;
+    --red:        #C8102E;
+    --white:      #FFFFFF;
+    --gray-50:    #f8f9fc;
+    --gray-100:   #eef0f5;
+    --gray-200:   #d8dbe8;
+    --gray-600:   #6b7280;
+    --gray-800:   #1f2937;
+    --shadow-sm:  0 1px 3px rgba(42,57,135,0.08);
+    --shadow-md:  0 4px 16px rgba(42,57,135,0.12);
+    --transition: 0.22s cubic-bezier(0.4,0,0.2,1);
+    --radius:     10px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  
+  body { 
+    font-family: 'Roboto', sans-serif; 
+    background: var(--white); 
+    color: var(--gray-800); 
+    line-height: 1.6; 
+    -webkit-font-smoothing: antialiased;
+    padding: 40px;
+  }
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .directory-header {
+    margin-bottom: 40px;
+    border-left: 4px solid var(--red);
+    padding-left: 20px;
+  }
+
+  .directory-title {
+    font-size: 1.8rem;
+    font-weight: 900;
+    color: var(--navy);
+    letter-spacing: -0.5px;
+    margin-bottom: 6px;
+  }
+
+  .directory-sub {
+    font-size: 0.95rem;
+    color: var(--gray-600);
+    font-weight: 400;
+  }
+
+  .section { 
+    padding: 24px 0 40px;
+  }
+
+  .section-head {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 28px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--gray-200);
+  }
+
+  .level-tag {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--white);
+    background: var(--navy);
+    padding: 4px 14px;
+    border-radius: 4px;
+  }
+  
+  .tag-l2 {
+    background: var(--red);
+  }
+
+  .section-title { 
+    font-size: 1.35rem; 
+    font-weight: 800; 
+    color: var(--navy); 
+  }
+  
+  .section-desc { 
+    font-size: 0.88rem; 
+    color: var(--gray-600); 
+    margin-left: auto;
+    font-weight: 400;
+  }
+
+  .council-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: 16px;
+  }
+
+  .council-card {
+    background: var(--white);
+    border: 1px solid var(--gray-200);
+    border-radius: var(--radius);
+    padding: 20px 24px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    box-shadow: var(--shadow-sm);
+    transition: border-color var(--transition), box-shadow var(--transition), transform var(--transition);
+  }
+
+  .council-card:hover {
+    border-color: var(--red);
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+  }
+
+  .council-name { 
+    font-size: 1rem; 
+    font-weight: 700; 
+    color: var(--navy); 
+  }
+
+  .dept-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 18px;
+  }
+
+  .dept-card {
+    background: var(--white);
+    border: 1px solid var(--gray-200);
+    border-radius: var(--radius);
+    padding: 24px;
+    box-shadow: var(--shadow-sm);
+    transition: border-color var(--transition), box-shadow var(--transition), transform var(--transition);
+  }
+
+  .dept-card:hover {
+    border-color: var(--navy);
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+  }
+
+  .dept-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    color: var(--red);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  
+  .dept-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--gray-100);
+  }
+
+  .person-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 12px;
+  }
+
+  .person-row:last-child { margin-bottom: 0; }
+
+  .avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .av-navy { background: #dbeafe; color: #1e40af; }
+  .av-red  { background: #fee2e2; color: #991b1b; }
+
+  .person-name { 
+    font-size: 0.95rem; 
+    color: var(--gray-800); 
+    font-weight: 500; 
+  }
+
+  /* VIDEO PLAYER COMPONENT (MOVED BELOW DIRECTORY) */
+  .video-section {
+    background: var(--gray-50);
+    border: 1px solid var(--gray-200);
+    border-radius: var(--radius);
+    padding: 30px;
+    margin-top: 20px;
+    margin-bottom: 40px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .video-title {
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: var(--navy);
+    margin-bottom: 16px;
+  }
+
+  .video-wrapper {
+    position: relative;
+    padding-bottom: 56.25%; /* 16:9 Aspect Ratio */
+    height: 0;
+    overflow: hidden;
+    border-radius: 6px;
+    box-shadow: var(--shadow-md);
+    background: #000;
+  }
+
+  .video-wrapper video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: none;
+  }
+
+  @media (max-width: 768px) {
+    body { padding: 24px; }
+    .section-head { flex-direction: column; align-items: flex-start; gap: 8px; }
+    .section-desc { margin-left: 0; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="directory-header">
+    <h1 class="directory-title">Continuous Improvement Portal</h1>
+    <p class="directory-sub">Maxcess RotoMetrics — Teams &amp; CI Integration Hub</p>
+  </div>
+
+  <div class="section">
+    <div class="section-head">
+      <span class="level-tag tag-l2">Level 2</span>
+      <span class="section-title">CI Council</span>
+      <span class="section-desc">Final evaluation, resource deployment, &amp; approval routing</span>
+    </div>
+    
+    <div class="council-grid">
+      <div class="council-card">
+        <div class="avatar av-red">DM</div>
+        <span class="council-name">Devin McCart</span>
+      </div>
+      <div class="council-card">
+        <div class="avatar av-red">CI</div>
+        <span class="council-name">Corey Inman</span>
+      </div>
+      <div class="council-card">
+        <div class="avatar av-red">RG</div>
+        <span class="council-name">Ross Gullet</span>
+      </div>
+      <div class="council-card">
+        <div class="avatar av-red">EB</div>
+        <span class="council-name">Emily Boyd</span>
+      </div>
+      <div class="council-card">
+        <div class="avatar av-red">AH</div>
+        <span class="council-name">Amir Hajric</span>
+      </div>
+      <div class="council-card">
+        <div class="avatar av-red">VK</div>
+        <span class="council-name">Voytek Klim</span>
+      </div>
+      <div class="council-card">
+        <div class="avatar av-red">NL</div>
+        <span class="council-name">Nelson Long</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-head">
+      <span class="level-tag">Level 1</span>
+      <span class="section-title">Department Supervisors</span>
+      <span class="section-desc">Review &amp; escalate initial floor ideas to the council tier</span>
+    </div>
+    
+    <div class="dept-grid">
+      <div class="dept-card">
+        <div class="dept-label">Engineering</div>
+        <div class="person-row"><div class="avatar av-navy">CP</div><span class="person-name">Chris Parker</span></div>
+        <div class="person-row"><div class="avatar av-navy">HK</div><span class="person-name">Haydar Kir</span></div>
+      </div>
+      <div class="dept-card">
+        <div class="dept-label">Engraving</div>
+        <div class="person-row"><div class="avatar av-navy">DS</div><span class="person-name">Dan Shellabarger</span></div>
+      </div>
+      <div class="dept-card">
+        <div class="dept-label">Facilities</div>
+        <div class="person-row"><div class="avatar av-navy">AA</div><span class="person-name">Ameer Allie</span></div>
+      </div>
+      <div class="dept-card">
+        <div class="dept-label">Flex Dies</div>
+        <div class="person-row"><div class="avatar av-navy">CG</div><span class="person-name">Christina Gross</span></div>
+      </div>
+      <div class="dept-card">
+        <div class="dept-label">Mag Cylinders</div>
+        <div class="person-row"><div class="avatar av-navy">JH</div><span class="person-name">Jean Hicks</span></div>
+      </div>
+      <div class="dept-card">
+        <div class="dept-label">Gears</div>
+        <div class="person-row"><div class="avatar av-navy">BB</div><span class="person-name">Bill Birkmann</span></div>
+      </div>
+      <div class="dept-card">
+        <div class="dept-label">Special Products</div>
+        <div class="person-row"><div class="avatar av-navy">JB</div><span class="person-name">Jeff Burris</span></div>
+      </div>
+      <div class="dept-card">
+        <div class="dept-label">Sales</div>
+        <div class="person-row"><div class="avatar av-navy">NL</div><span class="person-name">Nelson Long</span></div>
+      </div>
+      <div class="dept-card">
+        <div class="dept-label">Solid Dies &amp; Final QC</div>
+        <div class="person-row"><div class="avatar av-navy">BB</div><span class="person-name">Billy Bradley</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="video-section">
+    <h2 class="video-title">Teams CI Integration: Training Tutorial</h2>
+    <div class="video-wrapper">
+      <video controls poster="thumbnail.jpg">
+        <source src="videos/ci_teams_tutorial.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+      </video>
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>
